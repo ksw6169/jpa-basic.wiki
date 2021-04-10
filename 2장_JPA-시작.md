@@ -136,8 +136,7 @@ public class Member {
 
 <br>
 
-- JPA 설정은 영속성 유닛(persistence-unit) 이라는 것부터 시작하는데 일반적으로 연결할 DB당 하나의 영속성 유닛을 등록한다.
-- 그리고 영속성 유닛에는 고유한 이름을 부여해야 한다. (여기서는 jpabook 사용)
+- JPA 설정은 영속성 유닛(persistence-unit) 이라는 것부터 시작하는데 일반적으로 연결할 DB당 하나의 영속성 유닛을 등록한다. 그리고 영속성 유닛에는 고유한 이름을 부여해야 한다. (여기서는 jpabook 사용)
 
 ```xml
 <persistence-unit name="jpabook">
@@ -145,6 +144,7 @@ public class Member {
 
 <br>
 
+- 설정 파일에서 사용한 속성은 다음과 같다.
 - JPA 표준 속성 : 이름이 `javax.persistence`로 시작하는 속성으로 특정 구현체에 종속되지 않는다.
     - `javax.persistence.jdbc.driver` : JDBC 드라이버
     - `javax.persistence.jdbc.user` :DB 접속 아이디
