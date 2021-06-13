@@ -634,6 +634,71 @@ public interface CustomOrderRepository {
 }
 ```
 
+Spring Data JPA가 제공하는 공통 인터페이스는 직접 구현할 수 없기 때문에 사용자 정의 Repository를 만들었다. `QueryDslRepositorySupport` 를 사용하는 코드는 다음과 같다.
+
+```java
+public class OrderRepositoryImpl
+        extends QuerydslRepositorySupport implements CustomOrderRepository {
+
+    public OrderRepositoryImpl() {
+        super(Order.class);
+    }
+
+    @Override
+    public List<Order> search(OrderSearch orderSearch) {
+
+        QOrder order = QOrder.order;
+        QMember member = QMember.member;
+
+        JPQLQuery query = from(order);
+
+        if (StringUtils.hasText(orderSearch.getMemberName())) {
+            query.leftJoin(order.member, member)
+                    .where(member.name.contains(orderSearch.getMemberName()));
+        }
+
+        if (orderSearch.getOrderStatus() != null) {
+            query.where(order.status.eq(orderSearch.getOrderStatus()));
+        }
+
+        return query.list(order);
+    }
+}
+```
+
+`QueryDslRepositorySupport` 의 핵심 기능은 다음과 같다.
+
+```java
+@Repository
+public abstract class QuerydslRepositorySupport {
+
+    // 엔티티 매니저 반환
+    protected EntityManager getEntityManager() {
+        return entityManager;
+    }
+
+    // from 절 반환
+    protected JPQLQuery<Object> from(EntityPath<?>... paths) {
+        return getRequiredQuerydsl().createQuery(paths);
+    }
+
+    // QueryDSL delete 절 반환
+    protected DeleteClause<JPADeleteClause> delete(EntityPath<?> path) {
+        return new JPADeleteClause(getRequiredEntityManager(), path);
+    }
+
+    // QueryDSL update 절 반환
+    protected UpdateClause<JPAUpdateClause> update(EntityPath<?> path) {
+        return new JPAUpdateClause(getRequiredEntityManager(), path);
+    }
+
+    // Spring Data JPA가 제공하는 QueryDSL을 편하게 사용하도록 돕는 헬퍼 객체 반환
+    @Nullable
+    protected Querydsl getQuerydsl() {
+        return this.querydsl;
+    }
+}
+```
 
 <br>
 
