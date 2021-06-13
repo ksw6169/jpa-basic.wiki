@@ -416,6 +416,8 @@ public interface MemberRepository
 
 Spring Data project는 Spring MVC에서 사용할 수 있는 편리한 기능을 제공한다. 식별자로 도메인 클래스를 바로 바인딩해주는 도메인 클래스 컨버터 기능과 페이징, 정렬 기능을 알아보자.
 
+<br>
+
 ### 설정
 
 Spring Data가 제공하는 Web 확장 기능을 활성화하려면 `SpringDataWebConfiguration` 을 Bean으로 등록하면 된다. 혹은 JavaConfig 를 사용하여 `@EnableSpringDataWebSupport` 를 사용하면 된다.
@@ -430,6 +432,8 @@ public class WebAppConfig {
 ```
 
 설정을 완료하면 도메인 클래스 컨버터와 페이징과 정렬을 위한 `HandlerMethodArgumentResolver` 가 Bean으로 등록된다. 여기서 등록되는 도메인 클래스 컨버터는 `DomainClassConverter` 다.
+
+<br>
 
 ### 도메인 클래스 컨버터 기능
 
@@ -469,7 +473,9 @@ public class MemberController {
 }
 ```
 
-> 주의사항
+<br>
+
+> **주의사항**<br><br>
 > 도메인 클래스를 통해 넘어온 회원 엔티티를 컨트롤러에서 직접 수정해도 실제 DB에는 반영되지 않는다. 참고로 이것은 Spring Data와는 관련이 없고 순전히 영속성 컨텍스트의 동작 방식과 관련이 있다.
 >    - OSIV를 사용하지 않으면 조회한 엔티티는 준영속 상태다. 따라서 변경 감지 기능이 동작하지 않는다. 만약 수정한 내용을 DB에 반영하고 싶으면 병합(merge)을 사용해야 한다.
 >    - OSIV를 사용하면 조회한 엔티티는 영속 상태다. OSIV의 특성상 컨트롤러와 뷰에서는 영속성 컨텍스트를 플러시하지 않는다. 따라서 수정한 내용을 DB에 반영하지 않는다. 만약 수정한 내용을 DB에 반영하고 싶으면 트랜잭션을 시작하는 서비스 계층을 호출해야 한다.
@@ -562,17 +568,25 @@ public class SimpleJpaRepository<T, ID> implements JpaRepositoryImplementation<T
 }
 ```
 
+<br>
+
 **@Repository 적용**
 
 JPA 예외를 스프링이 추상화한 예외로 변환한다.
+
+<br>
 
 **@Transactional 트랜잭션 적용**
 
 JPA의 모든 변경은 트랜잭션 안에서 이루어져야 한다. Spring Data JPA가 제공하는 공통 인터페이스를 사용하면 데이터를 변경(등록, 수정, 삭제)하는 메소드에 `@Transactional` 로 트랜잭션 처리가 되어 있다. 따라서 서비스 계층에서 트랜잭션을 시작하지 않으면 Repository에서 트랜잭션을 시작한다. 물론 서비스 계층에서 트랜잭션을 시작했으면 Repository도 해당 트랜잭션을 전파받아서 그대로 사용한다.
 
+<br>
+
 **@Transactional(readOnly = true)**
 
 데이터를 조회하는 메소드에는 `readOnly = true` 옵션이 적용되어 있다. 데이터를 변경하지 않는 트랜잭션에서 `readOnly = true` 를 사용하면 플러시를 생략해서 약간의 성능 향상을 얻을 수 있다. 
+
+<br>
 
 **save()**
 
@@ -586,6 +600,8 @@ Spring Data JPA는 2가지 방법으로 QueryDSL을 지원한다.
 
 - `QueryDslPredicateExecutor`
 - `QueryDslRepositorySupport`
+
+<br>
 
 ### (1) QueryDslPredicateExecutor
 
